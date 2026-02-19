@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart University Admission & Course Registration Portal</title>
+    <style> 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, #1e3a5f 0%, #2d5a87 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        form {
+            padding: 30px 40px 40px;
+        }
+        fieldset {
+            border: 2px solid #e0e7ff;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 28px;
+            background: #fafbff;
+        }
+        legend {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e3a5f;
+            padding: 0 12px;
+            background: #fff;
+            border-radius: 4px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #374151;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        input[type="month"],
+        input[type="week"],
+        input[type="datetime-local"],
+        input[type="url"],
+        input[type="file"],
+        input[type="color"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+        input[readonly] {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .radio-group label, .checkbox-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+        }
+        .range-value {
+            font-weight: 600;
+            color: #667eea;
+        }
+        .fee-section {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+        .fee-section legend {
+            color: #166534;
+        }
+        .fee-row {
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+        .fee-row .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        output {
+            display: inline-block;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #166534;
+            padding: 12px 20px;
+            background: #dcfce7;
+            border-radius: 6px;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+        button, input[type="submit"] {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        button[type="submit"] {
+            background: #1e3a5f;
+            color: #fff;
+        }
+        button[type="submit"]:hover {
+            background: #2d5a87;
+        }
+        button[type="reset"] {
+            background: #6b7280;
+            color: #fff;
+        }
+        button[type="reset"]:hover {
+            background: #4b5563;
+        }
+        button[type="button"] {
+            background: #667eea;
+            color: #fff;
+        }
+        button[type="button"]:hover {
+            background: #5a67d8;
+        }
+        input[type="image"] {
+            width: 48px;
+            height: 48px;
+            cursor: pointer;
+            border: 2px solid #d1d5db;
+            border-radius: 6px;
+            padding: 4px;
+        }
+        .section-title {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart University Admission & Course Registration Portal</h1>
+            <p>Apply for admission, select courses, and complete your registration in one place</p>
+        </header>
+
+        <form id="admissionForm" oninput="totalFee.value = (parseFloat(courseFee.value) || 0) + (parseFloat(hostelFee.value) || 0)" onsubmit="event.preventDefault(); alert('Application submitted successfully!'); return false;">
+            <!-- Section 1: Personal Information -->
+            <fieldset>
+                <legend>Student Details</legend>
+                
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" maxlength="100" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" title="Please enter a valid 10-digit phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" min="1990-01-01" max="2010-12-31">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="male"> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                        <label><input type="radio" name="gender" value="other"> Other</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="passportPhoto">Upload Passport Photo</label>
+                    <input type="file" id="passportPhoto" name="passportPhoto" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicationId">Application ID</label>
+                    <input type="text" id="applicationId" name="applicationId" value="APP-2024-001234" readonly>
+                </div>
+
+                <input type="hidden" id="internalCode" name="internalCode" value="INT-UNI-789">
+            </fieldset>
+
+            <!-- Section 2: Course Selection -->
+            <fieldset>
+                <legend>Course Details</legend>
+                
+                <div class="form-group">
+                    <label for="degreeProgram">Select Degree Program</label>
+                    <select id="degreeProgram" name="degreeProgram">
+                        <option value="">-- Choose Program --</option>
+                        <option value="btech">B.Tech</option>
+                        <option value="bca">BCA</option>
+                        <option value="bsc">B.Sc</option>
+                        <option value="mba">MBA</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialization">Specialization</label>
+                    <select id="specialization" name="specialization">
+                        <option value="">-- Choose Specialization --</option>
+                        <optgroup label="Science">
+                            <option value="cs">Computer Science</option>
+                            <option value="ds">Data Science</option>
+                        </optgroup>
+                        <optgroup label="Management">
+                            <option value="finance">Finance</option>
+                            <option value="marketing">Marketing</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="electives">Elective Subjects</label>
+                    <select id="electives" name="electives" multiple size="4">
+                        <option value="ai">Artificial Intelligence</option>
+                        <option value="ml">Machine Learning</option>
+                        <option value="web">Web Development</option>
+                        <option value="db">Database Systems</option>
+                        <option value="cloud">Cloud Computing</option>
+                    </select>
+                    <span class="section-title">Hold Ctrl/Cmd to select multiple</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="campusLocation">Preferred Campus Location</label>
+                    <input type="text" id="campusLocation" name="campusLocation" list="campusList" placeholder="Type or select campus">
+                    <datalist id="campusList">
+                        <option value="Bangalore">
+                        <option value="Mysore">
+                        <option value="Mangalore">
+                        <option value="Hubli">
+                    </datalist>
+                </div>
+            </fieldset>
+
+            <!-- Section 3: Academic & Experience Details -->
+            <fieldset>
+                <legend>Academic & Experience Details</legend>
+                
+                <div class="form-group">
+                    <label for="percent12">12th Percentage</label>
+                    <input type="number" id="percent12" name="percent12" min="0" max="100" step="0.1" placeholder="e.g., 85.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="entranceScore">Entrance Exam Score</label>
+                    <input type="number" id="entranceScore" name="entranceScore" min="0" placeholder="Enter score">
+                </div>
+
+                <div class="form-group">
+                    <label for="passingMonth">Passing Month</label>
+                    <input type="month" id="passingMonth" name="passingMonth">
+                </div>
+
+                <div class="form-group">
+                    <label for="admissionWeek">Preferred Admission Week</label>
+                    <input type="week" id="admissionWeek" name="admissionWeek">
+                </div>
+
+                <div class="form-group">
+                    <label for="interviewDateTime">Preferred Interview Date & Time</label>
+                    <input type="datetime-local" id="interviewDateTime" name="interviewDateTime">
+                </div>
+
+                <div class="form-group">
+                    <label for="studyHours">Study Hours Per Day</label>
+                    <input type="range" id="studyHours" name="studyHours" min="0" max="12" value="6" oninput="document.getElementById('studyHoursValue').textContent = this.value">
+                    <span id="studyHoursValue" class="range-value">6</span> hours
+                </div>
+            </fieldset>
+
+            <!-- Section 4: Hostel & Transport -->
+            <fieldset>
+                <legend>Hostel & Transport</legend>
+                
+                <div class="form-group">
+                    <label>Require Hostel?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="requireHostel" value="yes"> Yes</label>
+                        <label><input type="radio" name="requireHostel" value="no"> No</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="roomAC" value="ac"> AC</label>
+                        <label><input type="checkbox" name="roomNonAC" value="nonac"> Non-AC</label>
+                        <label><input type="checkbox" name="roomSharing" value="sharing"> Sharing</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="busRoute">Bus Route Selection</label>
+                    <select id="busRoute" name="busRoute" size="3">
+                        <option value="">-- Select Route --</option>
+                        <option value="route1">Route A - North Campus</option>
+                        <option value="route2">Route B - South Campus</option>
+                        <option value="route3">Route C - East Campus</option>
+                        <option value="route4" disabled>Route D - Coming Soon</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomColor">Favorite Room Color</label>
+                    <input type="color" id="roomColor" name="roomColor" value="#667eea">
+                </div>
+            </fieldset>
+
+            <!-- Section 5: Additional Information -->
+            <fieldset>
+                <legend>Additional Information</legend>
+                
+                <div class="form-group">
+                    <label for="whyJoin">Why do you want to join this university?</label>
+                    <textarea id="whyJoin" name="whyJoin" rows="5" cols="50" placeholder="Write your motivation..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="marksheet">Upload Marksheet</label>
+                    <input type="file" id="marksheet" name="marksheet" accept=".pdf,.jpg,.png">
+                </div>
+
+                <div class="form-group">
+                    <label for="certificates">Upload Certificates</label>
+                    <input type="file" id="certificates" name="certificates" multiple accept=".pdf,.jpg,.png">
+                    <span class="section-title">You can select multiple files</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolio">Personal Website / Portfolio</label>
+                    <input type="url" id="portfolio" name="portfolio" placeholder="https://your-portfolio.com">
+                </div>
+            </fieldset>
+
+            <!-- Section 6: Fee Calculation -->
+            <fieldset class="fee-section">
+                <legend>Fee Calculation</legend>
+                
+                <div class="fee-row">
+                    <div class="form-group">
+                        <label for="courseFee">Course Fee (₹)</label>
+                        <input type="number" id="courseFee" name="courseFee" min="0" step="1000" value="0" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="hostelFee">Hostel Fee (₹)</label>
+                        <input type="number" id="hostelFee" name="hostelFee" min="0" step="500" value="0" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Fee (₹)</label>
+                        <output name="totalFee" id="totalFee" for="courseFee hostelFee">0</output>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Section 7: Buttons -->
+            <div class="button-group">
+                <button type="button" onclick="alert('Preview: Your application details will be shown here.')">Preview</button>
+                <button type="submit">Submit Application</button>
+                <button type="reset">Reset Form</button>
+                <input type="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2'%3E%3Cpath d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/%3E%3Cpolyline points='7 10 12 15 17 10'/%3E%3Cline x1='12' y1='15' x2='12' y2='3'/%3E%3C/svg%3E" alt="Save" width="48" height="48" onclick="alert('Save clicked'); return false;">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
